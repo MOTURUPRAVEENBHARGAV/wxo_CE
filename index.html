@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Watson Orchestrate Chat</title>
+
+  <!-- Chat UI container -->
+  <div id="root"></div>	
+			
+<script>
+		window.wxOConfiguration = {
+		orchestrationID: "8471af1899b34564b2b04be799f50d75_32bc26c1-db7b-45fa-953c-0cda1fcb1d31",
+		hostURL: "https://us-south.watson-orchestrate.cloud.ibm.com",
+		rootElementID: "root",
+		showLauncher: true,
+		crn: "crn:v1:bluemix:public:watsonx-orchestrate:us-south:a/8471af1899b34564b2b04be799f50d75:32bc26c1-db7b-45fa-953c-0cda1fcb1d31::",
+		deploymentPlatform: "ibmcloud",
+		chatOptions: {
+		agentId: "27bfc56a-ce00-48f5-89d9-18077bbf38ba",
+            agentEnvironmentId: "88730bcc-a0d7-4bec-a4af-9c373eb7cf61"
+		},
+		layout: {
+		form: "fullscreen-overlay", // Options: float | custom | fullscreen-overlay - if not specified float is default
+		showOrchestrateHeader: true, // Optional: shows top agent header bar
+		width: "600px", // Optional: honored when form is float only
+		height: "600px", // Optional: honored when form is float only
+		},
+		};
+
+		setTimeout(function () {
+			const script = document.createElement('script');
+			script.src = `${window.wxOConfiguration.hostURL}/wxochat/wxoLoader.js?embed=true`;
+			script.addEventListener('load', function () {
+				wxoLoader.init();
+			});
+			document.head.appendChild(script);
+		}, 0);
+		
+</script>
+
+</head>
+</html>
